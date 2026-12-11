@@ -176,3 +176,12 @@ terraform -chdir=terraform destroy -auto-approve -var-file="environments/dev.tfv
 
 * *Architected and provisioned a cost-guarded AWS Free Tier cloud platform using modular Terraform (custom VPC, IMDSv2-hardened EC2 with SSM Session Manager, encrypted S3, API Gateway HTTP API v2, Python 3.12 Lambda, DynamoDB, and AWS Budgets).*
 * *Built an automated GitHub Actions CI/CD pipeline integrating Python unit tests, Terraform formatting/validation, Trivy IaC security scanning, and post-deployment API smoke tests.*
+
+## Screenshot
+
+![Live Dashboard](docs/screenshots/01-terraform-outputs.png)
+![Live Dashboard](docs/screenshots/02-verify-aws.png)
+![Live Dashboard](docs/screenshots/03-live-dashboard.png)
+![Live Dashboard](docs/screenshots/05-local-tests.png)
+
+
