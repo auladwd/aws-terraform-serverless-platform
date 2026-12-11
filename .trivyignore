@@ -9,3 +9,7 @@ AVD-AWS-0089
 
 # 3. API Gateway HTTP stage access logs disabled to avoid CloudWatch ingestion costs.
 AVD-AWS-0124
+
+# 4. Web tier intentionally serves public HTTP (port 80) and needs outbound 80/443/53 for APT & SSM without paid VPC endpoints.
+AVD-AWS-0104
+AVD-AWS-0107
