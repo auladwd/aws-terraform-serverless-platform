@@ -179,9 +179,10 @@ terraform -chdir=terraform destroy -auto-approve -var-file="environments/dev.tfv
 
 ## Screenshot
 
-![Live Dashboard](docs/screenshots/01-terraform-outputs.png)
-![Live Dashboard](docs/screenshots/02-verify-aws.png)
+![Terraform Output](docs/screenshots/01-terraform-outputs.png)
+![Verify AWS](docs/screenshots/02-verify-aws.png)
 ![Live Dashboard](docs/screenshots/03-live-dashboard.png)
-![Live Dashboard](docs/screenshots/05-local-tests.png)
+![Local Test](docs/screenshots/05-local-tests.png)
+![Github Action](docs/screenshots/06-github-actions-ci.png)
 
 
