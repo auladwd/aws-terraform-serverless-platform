@@ -1,4 +1,4 @@
-aws_region          = "us-east-1"
+aws_region          = "ap-southeast-2"
 project_name        = "aws-free-tier-platform"
 environment         = "dev"
 vpc_cidr            = "10.0.0.0/16"

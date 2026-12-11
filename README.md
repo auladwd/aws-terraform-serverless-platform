@@ -11,7 +11,7 @@ flowchart TB
     Dev([DevOps Engineer]) -->|git push| GHA[GitHub Actions\nCI: fmt, validate, unittest, Trivy]
     GHA -->|workflow_dispatch CD| AWS_API[AWS APIs]
 
-    subgraph AWS ["AWS Free Tier Account (us-east-1)"]
+    subgraph AWS ["AWS Free Tier Account (ap-southeast-2)"]
         subgraph VPC ["Custom VPC (10.0.0.0/16)"]
             IGW[Internet Gateway]
             subgraph PubSub ["Public Subnets (2 AZs)"]
@@ -97,7 +97,7 @@ Every component is intentionally scoped to stay within AWS Free Tier limits:
 
 ```bash
 aws configure
-# Enter your IAM Access Key ID, Secret Access Key, default region (e.g., us-east-1), and output (json)
+# Enter your IAM Access Key ID, Secret Access Key, default region (e.g., ap-southeast-2), and output (json)
 aws sts get-caller-identity
 ```
 
@@ -137,7 +137,7 @@ Open `web_dashboard_url` in your browser to view the EC2 Nginx dashboard and tri
 Port 22 (SSH) is intentionally closed by default. Connect securely using AWS Systems Manager:
 
 ```bash
-aws ssm start-session --target $(terraform -chdir=terraform output -raw ec2_instance_id) --region us-east-1
+aws ssm start-session --target $(terraform -chdir=terraform output -raw ec2_instance_id) --region ap-southeast-2
 ```
 
 *(Requires the AWS Session Manager Plugin for AWS CLI.)*
@@ -154,7 +154,7 @@ aws ssm start-session --target $(terraform -chdir=terraform output -raw ec2_inst
    * Add GitHub Repository Secrets:
      * **Recommended (OIDC):** `AWS_ROLE_TO_ASSUME`
      * **Or IAM Keys:** `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`
-   * Optional Repository Variable: `AWS_REGION` (defaults to `us-east-1`)
+   * Optional Repository Variable: `AWS_REGION` (defaults to `ap-southeast-2`)
    * Choose `plan`, `apply`, or `destroy` for `dev` or `prod`.
 
 > **Note on Terraform State in CD:** For multi-developer production use, configure an S3 remote backend in `terraform/providers.tf` so `deploy.yml` shares state across workflow runs.

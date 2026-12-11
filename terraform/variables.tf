@@ -1,7 +1,7 @@
 variable "aws_region" {
-  description = "AWS region to deploy Free Tier resources into (e.g. us-east-1 or ap-southeast-1)."
+  description = "AWS region to deploy Free Tier resources into (e.g. ap-southeast-2 or us-east-1)."
   type        = string
-  default     = "us-east-1"
+  default     = "ap-southeast-2"
 }
 
 variable "project_name" {

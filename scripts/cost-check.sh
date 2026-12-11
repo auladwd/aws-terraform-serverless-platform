@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REGION="${AWS_REGION:-us-east-1}"
+REGION="${AWS_REGION:-ap-southeast-2}"
 
 echo "=========================================="
 echo " AWS Free Tier Resource & Leak Audit ($REGION)"
