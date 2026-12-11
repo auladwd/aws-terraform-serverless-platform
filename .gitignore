@@ -1,0 +1,23 @@
+# Environment & secrets
+.env
+*.log
+.DS_Store
+
+# Terraform artifacts & state (never commit state or secrets!)
+**/.terraform/
+**/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+!**/environments/*.tfvars
+*.zip
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# SSH keys
+*.pem
+*.key

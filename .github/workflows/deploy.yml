@@ -1,0 +1,91 @@
+name: CD - Deploy or Destroy AWS Free Tier Stack
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        default: "dev"
+        type: choice
+        options:
+          - dev
+          - prod
+      action:
+        description: "Terraform action to execute"
+        required: true
+        default: "plan"
+        type: choice
+        options:
+          - plan
+          - apply
+          - destroy
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  terraform-cd:
+    name: Terraform (${{ inputs.action }} - ${{ inputs.environment }})
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+      TF_IN_AUTOMATION: "true"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials (OIDC Role)
+        if: ${{ secrets.AWS_ROLE_TO_ASSUME != '' }}
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+
+      - name: Configure AWS Credentials (IAM Access Keys)
+        if: ${{ secrets.AWS_ROLE_TO_ASSUME == '' }}
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
+      - name: Verify AWS Caller Identity
+        run: aws sts get-caller-identity
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.9.0"
+
+      - name: Terraform Init
+        run: terraform -chdir=terraform init
+
+      - name: Terraform Plan
+        if: inputs.action == 'plan'
+        run: terraform -chdir=terraform plan -var-file="environments/${{ inputs.environment }}.tfvars"
+
+      - name: Terraform Apply
+        if: inputs.action == 'apply'
+        run: |
+          terraform -chdir=terraform apply -auto-approve -var-file="environments/${{ inputs.environment }}.tfvars"
+          echo "### Deployment Outputs" >> "$GITHUB_STEP_SUMMARY"
+          terraform -chdir=terraform output >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Smoke Test Deployed Endpoints
+        if: inputs.action == 'apply'
+        run: |
+          API_URL=$(terraform -chdir=terraform output -raw api_gateway_url)
+          echo "Testing API Gateway /health at $API_URL/health"
+          curl -sf "$API_URL/health"
+          echo ""
+          curl -sf -X POST "$API_URL/ping" \
+            -H "Content-Type: application/json" \
+            -d '{"source":"github-actions","message":"automated-cd-smoke-test"}'
+          echo ""
+
+      - name: Terraform Destroy
+        if: inputs.action == 'destroy'
+        run: terraform -chdir=terraform destroy -auto-approve -var-file="environments/${{ inputs.environment }}.tfvars"

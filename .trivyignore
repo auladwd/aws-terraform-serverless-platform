@@ -1,0 +1,11 @@
+# Intentional AWS Free Tier cost-control exclusions for Trivy IaC scan:
+# 1. Customer-managed KMS keys ($1/month each) are replaced with free AWS-managed AES256/SSE.
+AVD-AWS-0132
+AVD-AWS-0025
+
+# 2. VPC Flow Logs & S3 Server Access Logging are omitted to stay within 5 GB CloudWatch/S3 Free Tier.
+AVD-AWS-0178
+AVD-AWS-0089
+
+# 3. API Gateway HTTP stage access logs disabled to avoid CloudWatch ingestion costs.
+AVD-AWS-0124
