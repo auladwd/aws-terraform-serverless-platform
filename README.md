@@ -184,7 +184,7 @@ terraform -chdir=terraform destroy -auto-approve -var-file="environments/dev.tfv
 ![EC2 Dashboard](docs/screenshots/03-live-dashboard.png)
 ![Lambda](docs/screenshots/05-local-tests.png)
 ![Github Action](docs/screenshots/06-github-actions-ci.png)
-![Cost](docs/screenshots/07-cost-check.png)
+![Cost](docs/screenshots/07-destroy-and-cost-check.png)
 
 
 
